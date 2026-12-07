@@ -494,15 +494,20 @@ Att,
 ```
 (assinatura automática do Gmail)
 
-### 12.4 WhatsApp de material
+### 12.4 WhatsApp de material (3 balões, um `whats.py enviar` com 3 argumentos)
 ```
-{Nome}, conforme conversamos, separei {2–3} resultados de {segmento} parecidos com o que você comentou sobre {dor}:
-
-{Case 1} — {link}
-{Case 2} — {link}
-
-Mandei também no seu e-mail. O que mais faz sentido pra realidade da {Empresa} hoje?
+Olá, {Nome}, tudo bem? Aqui é o {Seu Nome}, da V4 Company 👋
+Conforme conversamos agora há pouco, separei um material pra você.
 ```
+```
+Você comentou sobre {dor}. Um resultado parecido que fizemos com {segmento}:
+{link do case}
+Mandei mais detalhes no seu e-mail.
+```
+```
+O que mais faz sentido pra realidade da {Empresa} hoje? Consegue 30 min esta semana?
+```
+Até 3 balões de 2 a 3 linhas, UMA dor, UM link (o WhatsApp mostra a prévia), sem lista com tracinho. Os outros cases e a análise vão no e-mail.
 
 ### 12.5 Confirmação de reunião (2 mensagens, depois de salvar o contato `{Lead} - {Empresa}`)
 ```

@@ -49,7 +49,7 @@ Use caminhos relativos à raiz do repositório. Python: Windows `.venv/Scripts/p
 | Parar tudo (discador, card e transcrição) | `windows\PARAR_TUDO.bat` | `mac/parar_tudo.sh` |
 | Painel do dia (19h) | `... sistema/painel_diario.py` | `mac/rotina_fim_do_dia.command` |
 | Ler o WhatsApp de um lead | `<python> sistema/whats.py ler 55DDDNUMERO` | idem |
-| Enviar WhatsApp (várias linhas) | mensagem em `dados/msg.txt` (UTF-8) e `<python> sistema/whats.py enviar 55DDDNUMERO --arquivo dados/msg.txt` | idem |
+| Enviar WhatsApp (em balões) | `<python> sistema/whats.py enviar 55DDDNUMERO "balão 1" "balão 2" "balão 3"` ou arquivo `dados/msg.txt` com os balões separados por uma linha `---` e `--arquivo dados/msg.txt` | idem |
 | Histórico de um lead antes de religar | `<python> sistema/historico.py atualizar` (1x ao dia) e `... historico.py <nome, telefone ou L12>` | idem |
 | Enriquece | `<python> sistema/enriquece.py obs\|retorno\|timing\|ver <linha> ...` (com `dados/lista_atual.txt` apontando para a lista) | idem |
 
@@ -94,6 +94,8 @@ Para cada transcrição nova:
 8. **Ligação sem conversa também vai para a planilha** (não atendeu + data, número e resultado), na mesma rodada.
 9. Avise o SDR em **uma linha** do que fez. Nada de questionário.
 
+**Formato do WhatsApp:** até 3 balões curtos (2-3 linhas cada), nunca um textão: (1) saudação + quem você é + contexto da ligação; (2) UMA dor + UM case com link; (3) a pergunta (30 min, melhor dia e horário). Sem lista com tracinho. A análise completa vai no e-mail.
+
 **Antes de qualquer WhatsApp:** leia a conversa (`whats.py ler`) e o histórico de ligações. Confira se a mensagem não
 conflita com o que já aconteceu: o lead já respondeu, já marcou, pediu para não chamar ou o horário já passou.
 Lead que **responde no WhatsApp** é tratado como ligação: leia, responda no tom do SDR e registre.
@@ -136,8 +138,8 @@ Lead que **responde no WhatsApp** é tratado como ligação: leia, responda no t
   {Hoje|Segunda-feira|...} eu retorno às {HH}h00, conforme combinado. Abs
   ```
 - **Não atendeu o retorno:** "{Nome}, te liguei às {HH}h como combinamos, mas não consegui falar com você. Qual o melhor horário pra gente conversar? São 10 minutinhos."
-- **Material:** WhatsApp humano (retoma a dor dita na ligação, 2 a 3 cases **do mesmo segmento** com link, "mandei também no
-  e-mail", pergunta aberta no fim) mais um e-mail no mesmo conteúdo, mais formal, convidando para 30 min.
+- **Material:** WhatsApp em até 3 balões (contexto da ligação → a dor dita na ligação + UM case **do mesmo segmento** com link
+  e "mandei também no e-mail" → pergunta aberta) mais um e-mail no mesmo conteúdo, mais formal, convidando para 30 min.
   Assunto: **"{Empresa} + Material V4 Company"**. Se quem atendeu foi a secretária, o e-mail é **para o decisor**:
   "conversei hoje com a {nome}, da sua recepção..." Nunca escreva como se tivesse falado com o decisor.
 - **E-mail de material:** não cite o nome de quem atendeu tirado da transcrição (o Whisper inventa nomes): escreva

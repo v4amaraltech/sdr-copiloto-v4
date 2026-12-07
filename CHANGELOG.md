@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 — WhatsApp em balões
+- `sistema/whats.py enviar` aceita vários balões (um por argumento, ou separados por `---` no `--arquivo`) e confere cada um.
+- Padrão novo de mensagem: até 3 balões curtos (contexto → uma dor + um case → pergunta), em vez de um textão sem espaçamento. Regra no `CLAUDE.md`.
+
 ## 2026-12-07 — Manual mestre
 - `MANUAL-MESTRE.md`: manual único e detalhado (projetos, habilidades, níveis de autonomia, catálogo "o que você fala → o que acontece", eventos do sistema → reação, workflows, todos os modelos de mensagem, regras com o erro de origem, relatório diário, checklist).
 - Regras novas desde 02/12: contexto da última conversa no card antes de soltar a fila; ligação sem conversa também vai para a planilha; e-mail de material sem nome tirado da transcrição ("conversei com sua equipe"), todo link validado, assinatura automática do Gmail; central de cases interna nunca vai para o lead.

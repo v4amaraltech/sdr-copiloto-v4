@@ -3,8 +3,12 @@
 
 Uso:
   python whats.py ler 5547999999999 [n=20]               # últimas n mensagens (texto, áudio, imagem, documento)
-  python whats.py enviar 5547999999999 "mensagem"        # envia e confere
-  python whats.py enviar 5547999999999 --arquivo msg.txt # mensagem com várias linhas, lida de um arquivo UTF-8
+  python whats.py enviar 5547999999999 "balão 1" "balão 2" "balão 3"   # cada argumento vira uma mensagem separada
+  python whats.py enviar 5547999999999 --arquivo msg.txt # arquivo UTF-8; uma linha só com --- separa os balões
+
+Formato que funciona (aprovado pelo SDR): até 3 balões curtos (2-3 linhas cada), em vez de um textão.
+  1) saudação + quem você é + contexto da ligação;  2) UMA dor + UM case com link (o WhatsApp mostra a prévia);
+  3) a pergunta (30 min, melhor dia e horário). Sem lista com tracinho. O e-mail é que leva a análise completa.
 
 Regras (aprendidas no uso real):
 - ANTES de enviar, LER a conversa e conferir se a mensagem faz sentido com o histórico. O envio é recusado
@@ -99,17 +103,25 @@ def main():
     elif cmd == "enviar":
         if time.time() - lidos().get(num, 0) > 900:
             sys.exit(f"RECUSADO: leia a conversa antes (python whats.py ler {num}) e confira se a mensagem faz sentido.")
-        msg = Path(a[3]).read_text(encoding="utf-8").strip() if a[2] == "--arquivo" else a[2]
+        if a[2] == "--arquivo":
+            baloes = Path(a[3]).read_text(encoding="utf-8").split("\n---\n")
+        else:
+            baloes = a[2:]
+        baloes = [m.strip() for m in baloes if m.strip()]  # cada item = 1 balão (mensagem separada)
+        if not baloes:
+            sys.exit("Nada para enviar.")
         st = abrir_conversa(aba, num)
         if st != "OK":
             sys.exit(f"FALHOU: {st}")
-        r = C.avaliar(aba, COLAR_JS % json.dumps(msg))
-        if r != "COLADO":
-            sys.exit(f"FALHOU: {r}")
-        time.sleep(4 + min(len(msg) // 100, 8))  # mensagem longa leva mais para colar e enviar
-        ult = C.avaliar(aba, '[...document.querySelectorAll("[data-pre-plain-text]")].slice(-1).map(e=>e.innerText).join("")') or ""
         norm = lambda x: "".join(x.split())
-        print("ENVIADO_OK" if norm(msg)[:40] in norm(ult) else "CONFERIR: " + ult[:120])
+        for i, msg in enumerate(baloes, 1):
+            r = C.avaliar(aba, COLAR_JS % json.dumps(msg))
+            if r != "COLADO":
+                sys.exit(f"FALHOU no balão {i}/{len(baloes)}: {r}")
+            time.sleep(3 + min(len(msg) // 100, 6))  # espera o balão sair antes do próximo
+            ult = C.avaliar(aba, '[...document.querySelectorAll("[data-pre-plain-text]")].slice(-3).map(e=>e.innerText).join(" ")') or ""
+            ok = norm(msg)[:40] in norm(ult) or norm(msg)[-40:] in norm(ult)  # link com prévia muda o começo do texto
+            print(f"BALÃO {i}/{len(baloes)} " + ("ENVIADO_OK" if ok else "CONFERIR: " + ult[-120:]))
     else:
         sys.exit(__doc__)
 
