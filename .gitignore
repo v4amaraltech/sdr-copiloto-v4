@@ -1,0 +1,32 @@
+# Segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dados sensíveis (LGPD): gravações, transcrições, filas, resultados
+listas/*/gravacoes/
+listas/*/*.csv
+listas/*/*.json
+listas/*/*.txt
+listas/*/PAUSA
+!listas/exemplo/
+dados/
+chrome-sdr/
+*.mp3
+*.wav
+*.log
+transcricao_log.txt
+sonda_log.txt
+
+# Ambiente e lixo
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
