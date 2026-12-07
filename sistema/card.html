@@ -1,0 +1,164 @@
+<!doctype html><html lang=pt-BR><head><meta charset=utf-8>
+<!-- Card em 2 colunas (v2): topo com o número em ligação, faixa de números-chave, esquerda = ligação, direita = contexto. O discador copia este modelo para a pasta da lista. -->
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Card do lead · V4</title>
+<link rel=preconnect href=https://fonts.googleapis.com><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel=stylesheet>
+<style>
+:root{--red:#E30613;--ink:#0B0B0B;--ink2:#171717;--line:#2C2C2C;--txt:#F5F5F5;--mut:#A8A8A8;--yel:#FFC400}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ink);color:var(--txt);font:19px/1.45 'Inter',system-ui,sans-serif}
+a{color:#8FC3FF;text-decoration:none}a:hover{text-decoration:underline}
+.top{background:var(--red);display:flex;align-items:center;justify-content:space-between;padding:8px 24px;gap:12px}
+.top img{height:30px;display:block}
+.tag{font:600 15px 'Oswald',Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.28);padding:3px 12px;border-radius:4px;white-space:nowrap}
+.st{display:flex;align-items:center;gap:10px;padding:6px 24px;background:#000;border-bottom:3px solid var(--red);font:600 17px 'Oswald',Impact,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--c,#2ECC71);box-shadow:0 0 0 5px color-mix(in srgb,var(--c,#2ECC71) 25%,transparent);flex:none}
+.k{color:var(--red);font:600 14px 'Oswald',Impact,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.wrap{padding:16px 24px 24px;display:flex;flex-direction:column;gap:16px}
+/* cabeçalho */
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hd h1{margin:0;font:700 50px/1 'Oswald',Impact,sans-serif;text-transform:uppercase}
+.hd .emp{color:var(--red);font:600 26px/1.15 'Oswald',Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:15px;color:var(--mut)}
+.tel{background:var(--ink2);border:2px solid var(--yel);border-radius:10px;padding:10px 18px;text-align:right}
+.tel .lbl{color:var(--yel);font:600 14px 'Oswald',Impact,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.tel .now{font:700 40px/1.05 'Oswald',Impact,sans-serif;color:var(--yel);letter-spacing:.02em;white-space:nowrap}
+.tel .tipo{color:var(--mut);font-size:15px}
+/* números-chave */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:0}
+.kpi .n{font:700 34px/1.05 'Oswald',Impact,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .s{color:var(--mut);font-size:15px;line-height:1.3;margin-top:2px}
+.kpi.bom .n{color:#3DDC84}.kpi.medio .n{color:var(--yel)}.kpi.ruim .n{color:#FF6B6B}
+/* colunas */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;align-items:start}
+@media (max-width:1100px){.cols{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.box{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.obs{background:var(--yel);color:var(--ink);border-radius:10px;padding:14px 18px;font-size:21px;font-weight:700;line-height:1.35}
+.obs .k{color:var(--ink)}
+.hist{background:#0E2236;border:1px solid #2C5A86;border-radius:10px;padding:12px 18px;font-size:18px;line-height:1.4}
+.hist .k{color:#7DB8F0}.hist .ult{color:#B9D6F2;font-size:16px;margin-top:4px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 24px;margin-top:4px;font-size:18px;font-weight:600;color:#fff}
+.q{background:#fff;color:var(--ink);border-left:12px solid var(--red);border-radius:10px;padding:16px 20px;font-size:25px;font-weight:500;line-height:1.4}
+.perg ol{margin:0;padding-left:28px}.perg li{margin:10px 0;font-size:21px;line-height:1.4}.perg li::marker{color:var(--red);font-weight:700}
+.vul{background:#2A0A0C;border:2px solid var(--red);border-radius:10px;padding:14px 18px}
+.vul ul{margin:0;padding-left:22px}.vul li{margin:8px 0;font-size:18px;line-height:1.4}
+.cases{font-size:19px;font-weight:600;line-height:1.4}
+.mini{font-size:16px}.mini .row{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.mini .row:first-of-type{border-top:0}.mini .row b{color:var(--mut);font-weight:500;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.mini .v{word-break:break-word}
+.nx{color:var(--mut);font-size:16px}
+.pausa{display:grid;place-items:center;min-height:70vh;text-align:center}
+.pausa h1{font:700 72px 'Oswald',Impact,sans-serif;text-transform:uppercase;margin:0}.pausa p{color:var(--mut);font-size:22px}
+#off{position:fixed;right:12px;bottom:10px;font:13px system-ui;color:#777;display:none}
+</style></head>
+<body><div id=app></div><div id=off>sem conexão com o discador…</div>
+<script>
+const txt = h => { const d = document.createElement("div"); d.innerHTML = h || ""; return (d.textContent || "").trim(); };
+const vazio = v => !v || v === "—";
+function fone(s) {
+  return s.replace(/\b(?:55)?(\d{2})(9?\d{4})(\d{4})\b/g, (m, dd, a, b) => `(${dd}) ${a}-${b}`);
+}
+function campo(f) { const k = f.querySelector(".k"), v = f.querySelector(".v"); return {k: k ? k.textContent.trim() : "", html: v ? v.innerHTML : ""}; }
+
+let HIST = {};
+function montar(doc) {
+  const top = doc.querySelector(".top"), st = doc.querySelector(".st"), wrap = doc.querySelector(".wrap");
+  if (!wrap || wrap.classList.contains("pausa")) return doc.body.innerHTML;
+  const nome = wrap.querySelector("h1")?.textContent || "", emp = wrap.querySelector(".emp")?.textContent || "";
+  const campos = [...wrap.querySelectorAll(".grid .f")].map(campo);
+  const get = k => campos.find(c => c.k.startsWith(k));
+  const exato = k => campos.find(c => c.k === k);
+  const perg = [...wrap.querySelectorAll(":scope > .f")].map(campo).find(c => c.k.startsWith("Perguntas"));
+  const avisos = [...wrap.querySelectorAll(".obs")].filter(o => !o.getAttribute("style"));
+  const vul = [...wrap.querySelectorAll(".obs")].filter(o => o.getAttribute("style"));
+  const ab = wrap.querySelector(".q"), nx = wrap.querySelector(".nx");
+
+  // telefone em ligação e os demais
+  let telTipo = "", telNum = "", outros = [];
+  const t = get("Telefone");
+  if (t) {
+    const linhas = t.html.split(/<br\s*\/?>/i).map(s => txt(s)).filter(Boolean);
+    const a = linhas.find(l => l.includes("▶")) || linhas[0] || "";
+    const lim = a.replace("▶", "").trim();
+    [telTipo, telNum] = lim.includes(":") ? lim.split(/:\s*/, 2) : ["", lim];
+    outros = linhas.filter(l => l !== a);
+  }
+  const seg = txt(get("Segmento")?.html), dec = txt(get("Decisor")?.html);
+
+  // números-chave
+  const meta = txt(get("Anúncios Meta")?.html), goo = txt(get("Google Ads")?.html), fat = txt(get("Faturamento")?.html);
+  const gNum = (goo.match(/~?\s*(\d+)\s*an[úu]ncio/i) || [])[1];
+  const gSim = /^sim/i.test(goo);
+  const kpi = (rot, n, s, cls) => `<div class="kpi ${cls || ""}"><div class=k>${rot}</div><div class=n>${n}</div>${s ? `<div class=s>${s}</div>` : ""}</div>`;
+  let K = "";
+  if (meta || goo || fat) {
+    K += kpi("Anúncios Meta", vazio(meta) ? "—" : meta, "ativos agora");
+    K += kpi("Google Ads", gSim ? (gNum ? `${gNum} anúncios` : "Anuncia") : "Não anuncia", gSim ? (gNum && +gNum < 10 ? "presença fraca na busca" : "") : "perde quem já procura", gSim ? (gNum && +gNum < 10 ? "medio" : "bom") : "ruim");
+    const fatCurto = /pendente/i.test(fat) ? "Pendente" : (fat.split(/[.(;]/)[0] || "—");
+    K += kpi("Faturamento", fatCurto, /pendente/i.test(fat) ? (fat.match(/porte[^,.;]*/i) || [""])[0] : "");
+    K += kpi("Decisor", (dec.split("·")[0] || "—").trim().split(" ").slice(0, 2).join(" "), (dec.split("·")[1] || "").trim());
+  }
+
+  let L = "", R = "";
+  const base = ((top ? top.textContent : "").match(/Linha\s+(\d+)/i) || [])[1];
+  const h = base && HIST[base];
+  if (h) L += `<div class=hist><div class=k>Histórico deste lead</div>${h.resumo}<div class=ult>Últimas: ${h.ultimas}</div></div>`;
+  avisos.forEach(o => L += `<div class=obs>${o.innerHTML}</div>`);
+  if (ab) L += `<div class=q>${ab.innerHTML}</div>`;
+  if (perg) {
+    const itens = perg.html.split(/<br\s*\/?>/i).map(s => s.replace(/^\s*•\s*/, "").trim()).filter(Boolean);
+    L += `<div class="box perg"><div class=k>Perguntas de qualificação</div><ol>${itens.map(i => `<li>${i}</li>`).join("")}</ol></div>`;
+  }
+  if (nx && nx.textContent.trim()) L += `<div class=nx>${nx.innerHTML}</div>`;
+
+  vul.forEach(o => {
+    const k = o.querySelector(".k")?.textContent || "Vulnerabilidades";
+    const corpo = o.innerHTML.replace(/<div class=["']?k["']?[^>]*>.*?<\/div>/i, "");
+    const itens = corpo.split(/<br\s*\/?>/i).map(s => txt(s).replace(/^•\s*/, "")).filter(Boolean);
+    R += `<div class=vul><div class=k style="color:#FF8A8A">${k}</div><ul>${itens.map(i => `<li>${i}</li>`).join("")}</ul></div>`;
+  });
+  const cs = get("Cases");
+  if (cs) R += `<div class="box cases"><div class=k>${cs.k}</div>${cs.html}</div>`;
+  const linhas = [];
+  if (outros.length) linhas.push(["Outros nº", outros.map(fone).join("<br>")]);
+  for (const k of ["E-mail decisor", "E-mail corporativo", "E-mail", "CNPJ", "Links", "Biblioteca de anúncios", "Cargo", "Origem", "Temperatura", "SDR antigo", "Motivo da perda", "Trilha", "Fase", "Data da reunião"]) {
+    const c = exato(k); if (c && !vazio(txt(c.html)) && !linhas.some(([, v]) => txt(v) === txt(c.html))) linhas.push([k.replace("E-mail ", "E-mail ").replace("Biblioteca de anúncios", "Anúncios"), c.html]);
+  }
+  const mot = get("Motivo da escolha"); if (mot && !vazio(txt(mot.html))) linhas.push(["Por que", mot.html]);
+  const notas = get("Notas da perda"); if (notas && !vazio(txt(notas.html))) linhas.push(["Notas", notas.html]);
+  const usados = ["Telefone", "Segmento", "Decisor", "Anúncios Meta", "Google Ads", "Faturamento", "Cases", "Motivo da escolha", "Notas da perda",
+                  "E-mail decisor", "E-mail corporativo", "E-mail", "CNPJ", "Links", "Biblioteca de anúncios", "Cargo", "Origem", "Temperatura", "SDR antigo", "Motivo da perda", "Trilha", "Fase", "Data da reunião"];
+  campos.filter(c => !usados.some(u => c.k.startsWith(u)) && !vazio(txt(c.html))).forEach(c => linhas.push([c.k, c.html]));
+  if (linhas.length) R += `<div class="box mini"><div class=k>Contato e links</div>${linhas.map(([k, v]) => `<div class=row><b>${k}</b><div class=v>${v}</div></div>`).join("")}</div>`;
+
+  const chips = [seg, dec.includes("·") ? dec.split("·")[1].trim() : ""].filter(Boolean).map(c => `<span class=chip>${c}</span>`).join("");
+  return `${top ? top.outerHTML : ""}${st ? st.outerHTML : ""}
+  <div class=wrap>
+    <div class=hd><div><h1>${nome}</h1><div class=emp>${emp}</div>${chips ? `<div class=chips>${chips}</div>` : ""}</div>
+      ${telNum ? `<div class=tel><div class=lbl>Ligando para</div><div class=now>${fone(telNum)}</div>${telTipo ? `<div class=tipo>${telTipo}</div>` : ""}</div>` : ""}</div>
+    ${K ? `<div class=kpis>${K}</div>` : ""}
+    <div class=cols><div class=col>${R}</div><div class=col>${L}</div></div>
+  </div>`;
+}
+
+let ultimo = "";
+async function tick() {
+  try {
+    const r = await fetch("card_atual.html?t=" + Date.now(), {cache: "no-store"});
+    const t = await r.text();
+    try { HIST = await (await fetch("historico_card.json?t=" + Date.now(), {cache: "no-store"})).json(); } catch (e) { HIST = {}; }
+    document.getElementById("off").style.display = "none";
+    const chave = t + JSON.stringify(HIST);
+    if (t && chave !== ultimo && t.includes("</body>")) {
+      ultimo = chave;
+      const doc = new DOMParser().parseFromString(t, "text/html");
+      let html;
+      try { html = montar(doc); } catch (e) { console.error(e); html = doc.body.innerHTML; }
+      document.getElementById("app").innerHTML = html;
+      document.title = (doc.querySelector("h1")?.textContent || "Card do lead") + " · V4";
+    }
+  } catch (e) { document.getElementById("off").style.display = "block"; }
+}
+tick(); setInterval(tick, 700);
+</script></body></html>

@@ -2,31 +2,46 @@
 .env
 .env.*
 !.env.example
-*.pem
-*.key
+**/.enriquece_token
+**/.enriquece_anon
+**/.whats_lidos.json
 
-# Dados sensíveis (LGPD): gravações, transcrições, filas, resultados
-listas/*/gravacoes/
-listas/*/*.csv
-listas/*/*.json
-listas/*/*.txt
-listas/*/PAUSA
-!listas/exemplo/
-dados/
-chrome-sdr/
-*.mp3
-*.wav
-*.log
-transcricao_log.txt
-sonda_log.txt
-
-# Ambiente e lixo
+# Ambiente e navegador do SDR
 .venv/
-venv/
+chrome-sdr/
 __pycache__/
 *.pyc
-node_modules/
 .DS_Store
+.vscode/
+
+# Dados de leads, gravações e estado do discador (NUNCA no repositório)
+dados/*
+!dados/.gitkeep
+listas/*
+!listas/exemplo/
+listas/exemplo/gravacoes/
+**/gravacoes/
+**/resultados.csv
+**/discador_log.txt
+**/sonda_log.txt
+**/transcricao_log.txt
+**/card_atual.html
+**/chamada_atual.json
+**/PAUSA
+**/historico_cache.json
+**/historico_ligacoes.csv
+napinca-ia/dados/*
+!napinca-ia/dados/.gitkeep
+*.mp3
+*.wav
+*.zip
+**/historico_card.json
+
+# Herdado da versão anterior do repositório
+*.pem
+*.key
+*.log
+venv/
+node_modules/
 Thumbs.db
 .idea/
-.vscode/

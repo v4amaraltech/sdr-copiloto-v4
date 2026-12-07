@@ -1,0 +1,2 @@
+linha,temperatura,dias_desde_perda,origem,canal,nome,empresa,cnpj,telefone,status,observacoes,email,cargo,segmento,sdr,closer,motivo_perda,notas_perda
+2,Quente,30,<origem>,<canal>,FULANO DE TAL,Empresa Exemplo,00000000000000,55DDDNUMERO,,,fulano@exemplo.com,Decisor,Serviço,<sdr anterior>,,Nunca respondeu,
